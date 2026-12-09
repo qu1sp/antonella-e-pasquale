@@ -38,7 +38,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
   <!-- Foglio di Stile v15 (Hero Pulita, Conto alla Rovescia nella 2a Schermata & Bilingue) -->
-  <link rel="stylesheet" href="style.css?v=15.27">
+  <link rel="stylesheet" href="style.css?v=15.28">
 </head>
 <body>
 
@@ -223,6 +223,13 @@
           <button type="button" class="dash-btn btn-primary btn-rsvp-wide" data-modal-target="modal-rsvp" id="btnRsvp" aria-haspopup="dialog" aria-expanded="false">
             <span class="btn-rsvp-title" data-i18n="btn_rsvp">R.S.V.P.</span>
             <span class="btn-rsvp-date" data-i18n="btn_rsvp_date">entro il 14 Febbraio</span>
+          </button>
+        </div>
+
+        <!-- Link testuale discreto per la sezione regalo / IBAN -->
+        <div class="gift-link-wrapper">
+          <button type="button" class="gift-discrete-link" data-modal-target="modal-regalo" id="btnRegalo" aria-haspopup="dialog" aria-expanded="false">
+            <span data-i18n="link_gift">Un pensiero per noi</span>
           </button>
         </div>
 
@@ -507,8 +514,57 @@
     </div>
   </template>
 
+  <!-- Template 6: Un pensiero per noi / A Thought for Us (Regalo / IBAN) -->
+  <template id="tmpl-modal-regalo">
+    <div class="sheet-content">
+      <header class="sheet-header">
+        <p class="sheet-kicker" data-i18n="gift_kicker">Con Affetto</p>
+        <h2 class="sheet-title" data-i18n="gift_title">Un pensiero per noi</h2>
+      </header>
+
+      <div class="gift-modal-body">
+        <p class="lead-paragraph gift-intro-text" data-i18n="gift_intro">
+          La vostra presenza accanto a noi in questo giorno è il regalo più grande che potessimo desiderare. Per chi volesse comunque accompagnarci con un pensiero verso i nostri progetti futuri insieme, lasciamo qui sotto i dettagli.
+        </p>
+
+        <div class="gift-reveal-wrapper" id="giftRevealWrapper">
+          <button type="button" class="action-btn action-btn-secondary gift-reveal-btn" id="btnRevealBankDetails" aria-expanded="false" aria-controls="giftBankCard">
+            <span data-i18n="gift_btn_reveal">Visualizza coordinate</span>
+          </button>
+        </div>
+
+        <div class="gift-bank-card" id="giftBankCard" style="display: none;">
+          <div class="bank-detail-row">
+            <span class="bank-detail-label" data-i18n="gift_holder_label">Intestatario</span>
+            <span class="bank-detail-value">Antonella Mele</span>
+          </div>
+
+          <div class="bank-detail-row bank-detail-row-iban">
+            <span class="bank-detail-label" data-i18n="gift_iban_label">IBAN</span>
+            <div class="bank-iban-line">
+              <span class="bank-detail-value bank-iban-code" id="giftIbanValue" data-iban-raw="IT88C0301503200000006398017">IT88 C030 1503 2000 0000 6398 017</span>
+              <button type="button" class="btn-copy-iban" id="btnCopyIban">
+                <span data-i18n="gift_btn_copy">Copia IBAN</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bank-detail-row">
+            <span class="bank-detail-label" data-i18n="gift_bic_label">BIC / SWIFT</span>
+            <span class="bank-detail-value bank-code-mono">SEPA: FEBIITM1 / SWIFT: FEBIITM2</span>
+          </div>
+
+          <div class="bank-detail-row">
+            <span class="bank-detail-label" data-i18n="gift_ref_label">Causale consigliata</span>
+            <span class="bank-detail-value bank-ref-text" data-i18n="gift_ref_value">Regalo matrimonio Antonella e Pasquale</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
   <!-- Script Funzionale Versione 15 (Bilingue IT/EN, Countdown nell'Action Section, Modali, RSVP) -->
-  <script src="script.js?v=15.27"></script>
+  <script src="script.js?v=15.28"></script>
 </body>
 </html>
 

@@ -575,7 +575,7 @@ body::before {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: clamp(14px, 2.5vh, 26px) clamp(14px, 3.5vw, 22px) max(clamp(26px, 4.5vh, 42px), env(safe-area-inset-bottom, 24px));
+  padding: clamp(14px, 2.5vh, 26px) clamp(14px, 3.5vw, 22px) max(clamp(18px, 3.2vh, 32px), env(safe-area-inset-bottom, 18px));
   box-sizing: border-box;
   position: relative;
   z-index: 6;
@@ -880,6 +880,52 @@ body::before {
 .btn-oat-card:active {
   transform: translateY(0);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Link testuale discreto in corsivo sotto il bottone R.S.V.P. (Un pensiero per noi) */
+.gift-link-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.gift-discrete-link {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(250, 245, 234, 0.65);
+  padding: 4px 2px 2px;
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-size: clamp(0.84rem, 2.3vw, 0.94rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: var(--color-cream);
+  text-shadow: 0 1px 5px rgba(28, 10, 14, 0.92),
+               0 0 12px rgba(28, 10, 14, 0.72);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: color 0.22s ease, border-color 0.22s ease, opacity 0.22s ease;
+  opacity: 0.94;
+}
+
+.gift-discrete-link:hover {
+  color: #FFFFFF;
+  border-bottom-color: #FFFFFF;
+  opacity: 1;
+}
+
+.gift-discrete-link:focus-visible {
+  outline: 2px solid var(--bg-oat);
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 /* --------------------------------------------------------------------------
@@ -1840,4 +1886,151 @@ body::before {
   font-size: 0.96rem;
   line-height: 1.5;
   opacity: 0.9;
+}
+
+/* --------------------------------------------------------------------------
+   12. MODALE REGALO / IBAN (UN PENSIERO PER NOI)
+   -------------------------------------------------------------------------- */
+.gift-modal-body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding-top: 4px;
+}
+
+.gift-intro-text {
+  font-family: var(--font-quote);
+  font-style: italic;
+  text-align: center;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--color-bordeaux);
+  margin-bottom: 22px;
+  padding: 0 4px;
+}
+
+.gift-reveal-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.gift-reveal-btn {
+  max-width: 280px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.gift-bank-card {
+  background-color: var(--bg-oat);
+  border: 1px solid rgba(96, 29, 45, 0.18);
+  border-radius: 14px;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  animation: fadeInDown 0.3s ease-out;
+  box-shadow: 0 4px 16px rgba(96, 29, 45, 0.08);
+}
+
+.bank-detail-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(96, 29, 45, 0.14);
+}
+
+.bank-detail-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.bank-detail-label {
+  font-family: var(--font-serif);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(96, 29, 45, 0.72);
+  font-weight: 700;
+}
+
+.bank-detail-value {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--color-bordeaux);
+  line-height: 1.4;
+}
+
+.bank-iban-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.bank-iban-code {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
+  flex: 1 1 190px;
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+.bank-code-mono {
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.bank-ref-text {
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.94rem;
+}
+
+.btn-copy-iban {
+  background-color: var(--color-bordeaux);
+  color: var(--bg-oat);
+  border: 1px solid var(--color-bordeaux);
+  border-radius: 10px;
+  padding: 7px 13px;
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 8px rgba(96, 29, 45, 0.22);
+}
+
+.btn-copy-iban:hover {
+  background-color: var(--color-bordeaux-hover);
+  color: #FFF2D6;
+  transform: translateY(-1px);
+}
+
+.btn-copy-iban:active {
+  background-color: var(--color-bordeaux-dark);
+  transform: translateY(0);
+}
+
+.btn-copy-iban.is-copied {
+  background-color: var(--color-bordeaux-dark);
+  color: #FFF5E4;
+  border-color: var(--color-bordeaux-dark);
 }

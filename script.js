@@ -115,7 +115,21 @@ document.addEventListener('DOMContentLoaded', () => {
       rsvp_success_title: 'Risposta Registrata!',
       rsvp_success_yes: 'Grazie {name}! La tua presenza renderà questo giorno davvero indimenticabile. La conferma è stata inviata a Pasquale e Antonella!',
       rsvp_success_no: 'Grazie {name}. Ci dispiace che tu non possa essere presente, sarai comunque nei nostri cuori!',
-      rsvp_btn_edit: 'Modifica la tua risposta'
+      rsvp_btn_edit: 'Modifica la tua risposta',
+
+      // Link & Modal: Un pensiero per noi (Regalo / IBAN)
+      link_gift: 'Un pensiero per noi',
+      gift_kicker: 'Con Affetto',
+      gift_title: 'Un pensiero per noi',
+      gift_intro: 'La vostra presenza accanto a noi in questo giorno è il regalo più grande che potessimo desiderare. Per chi volesse comunque accompagnarci con un pensiero verso i nostri progetti futuri insieme, lasciamo qui sotto i dettagli.',
+      gift_btn_reveal: 'Visualizza coordinate',
+      gift_holder_label: 'Intestatario',
+      gift_iban_label: 'IBAN',
+      gift_bic_label: 'BIC / SWIFT',
+      gift_ref_label: 'Causale consigliata',
+      gift_ref_value: 'Regalo matrimonio Antonella e Pasquale',
+      gift_btn_copy: 'Copia IBAN',
+      gift_btn_copied: 'Copiato! ✓'
     },
 
     en: {
@@ -223,7 +237,21 @@ document.addEventListener('DOMContentLoaded', () => {
       rsvp_success_title: 'Response Saved!',
       rsvp_success_yes: 'Thank you {name}! Your presence will make our wedding truly unforgettable. Your confirmation has been delivered to Pasquale & Antonella!',
       rsvp_success_no: 'Thank you {name}. We are truly sorry you cannot be there, but you will be in our hearts!',
-      rsvp_btn_edit: 'Edit your response'
+      rsvp_btn_edit: 'Edit your response',
+
+      // Link & Modal: A Thought for Us (Gift / IBAN)
+      link_gift: 'A thought for us',
+      gift_kicker: 'With Love',
+      gift_title: 'A Thought for Us',
+      gift_intro: 'Having you celebrate this day with us is the greatest gift we could ask for. For anyone who still wishes to support us with a thought toward our future projects together, we have left the details below.',
+      gift_btn_reveal: 'Show bank details',
+      gift_holder_label: 'Account Holder',
+      gift_iban_label: 'IBAN',
+      gift_bic_label: 'BIC / SWIFT',
+      gift_ref_label: 'Reference',
+      gift_ref_value: 'Wedding gift Antonella & Pasquale',
+      gift_btn_copy: 'Copy IBAN',
+      gift_btn_copied: 'Copied! ✓'
     }
   };
 
@@ -505,6 +533,96 @@ document.addEventListener('DOMContentLoaded', () => {
     // 2. VALLE D'ITRIA: Inizializza Mappa Interattiva Leaflet (solo all'apertura del modale)
     if (modalId === 'modal-valle-itria') {
       initMap();
+    }
+
+    // 3. REGALO / IBAN: Pulsante di discrezione e copia rapida IBAN senza spazi
+    if (modalId === 'modal-regalo') {
+      setupGiftModal();
+    }
+  }
+
+  /**
+   * Gestione della modale discreta "Un pensiero per noi" (rivelazione coordinate e copia IBAN)
+   */
+  function setupGiftModal() {
+    const revealWrapper = document.getElementById('giftRevealWrapper');
+    const revealBtn = document.getElementById('btnRevealBankDetails');
+    const bankCard = document.getElementById('giftBankCard');
+    const copyBtn = document.getElementById('btnCopyIban');
+    const ibanEl = document.getElementById('giftIbanValue');
+
+    if (revealBtn && bankCard) {
+      revealBtn.addEventListener('click', () => {
+        if (revealWrapper) {
+          revealWrapper.style.display = 'none';
+        }
+        revealBtn.setAttribute('aria-expanded', 'true');
+        bankCard.style.display = 'flex';
+      });
+    }
+
+    if (copyBtn && ibanEl) {
+      let copyResetTimer = null;
+
+      copyBtn.addEventListener('click', async () => {
+        const rawIban = (ibanEl.getAttribute('data-iban-raw') || ibanEl.textContent || '').replace(/\s+/g, '');
+        if (!rawIban) return;
+
+        let copied = false;
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(rawIban);
+            copied = true;
+          } catch (err) {
+            copied = false;
+          }
+        }
+
+        if (!copied) {
+          // Fallback compatibile con browser mobile / WebView
+          const tempTextarea = document.createElement('textarea');
+          tempTextarea.value = rawIban;
+          tempTextarea.setAttribute('readonly', '');
+          tempTextarea.style.position = 'fixed';
+          tempTextarea.style.top = '-9999px';
+          tempTextarea.style.left = '-9999px';
+          document.body.appendChild(tempTextarea);
+          tempTextarea.select();
+          tempTextarea.setSelectionRange(0, rawIban.length);
+          try {
+            copied = document.execCommand('copy');
+          } catch (err) {
+            copied = false;
+          }
+          document.body.removeChild(tempTextarea);
+        }
+
+        if (copied) {
+          const dict = translations[currentLang] || translations.it;
+          const labelSpan = copyBtn.querySelector('span');
+          const copiedText = dict.gift_btn_copied || 'Copiato! ✓';
+          const defaultText = dict.gift_btn_copy || 'Copia IBAN';
+
+          if (labelSpan) {
+            labelSpan.textContent = copiedText;
+          } else {
+            copyBtn.textContent = copiedText;
+          }
+          copyBtn.classList.add('is-copied');
+
+          if (copyResetTimer) {
+            clearTimeout(copyResetTimer);
+          }
+          copyResetTimer = setTimeout(() => {
+            if (labelSpan) {
+              labelSpan.textContent = defaultText;
+            } else {
+              copyBtn.textContent = defaultText;
+            }
+            copyBtn.classList.remove('is-copied');
+          }, 2500);
+        }
+      });
     }
   }
 
